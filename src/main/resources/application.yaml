@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: gofoods-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/gofoods
+    username: postgres
+    password: '@Flowstate12'
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  output:
+    ansi:
+      enabled: ALWAYS
+
+server:
+  port: 8081
+
