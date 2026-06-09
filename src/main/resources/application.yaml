@@ -3,9 +3,9 @@ spring:
     name: gofoods-api
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/gofoods
-    username: postgres
-    password: '@Flowstate12'
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/gofoods}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:@Flowstate12}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -21,5 +21,5 @@ spring:
       enabled: ALWAYS
 
 server:
-  port: 8081
+  port: ${PORT:8081}
 
