@@ -3,11 +3,14 @@ spring:
     name: gofoods-api
 
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://dpg-d8kencbbc2fs73cgg9k0-a:5432/gofoods}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/gofoods}
     username: ${SPRING_DATASOURCE_USERNAME:postgres}
-    password: ${SPRING_DATASOURCE_PASSWORD:@Flowstate12}
+    password: ${SPRING_DATASOURCE_PASSWORD:password}
     driver-class-name: org.postgresql.Driver
+
   jpa:
+
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
       ddl-auto: update
     show-sql: true
@@ -20,4 +23,5 @@ spring:
       enabled: ALWAYS
 
 server:
-  port: ${PORT:8081}
+
+  port: ${PORT:8080}
