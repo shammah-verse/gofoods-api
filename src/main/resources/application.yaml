@@ -3,7 +3,7 @@ spring:
     name: gofoods-api
 
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/gofoods}
+    url: ${SPRING_DATASOURCE_URL:postgresql://gofoods_user:0o1VNstPVvvJ6oBHE22IlmGRwrzKFieh@dpg-d8kencbbc2fs73cgg9k0-a/gofoods}
     username: ${SPRING_DATASOURCE_USERNAME:postgres}
     password: ${SPRING_DATASOURCE_PASSWORD:@Flowstate12}
     driver-class-name: org.postgresql.Driver
