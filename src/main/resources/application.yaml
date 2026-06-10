@@ -3,7 +3,7 @@ spring:
     name: gofoods-api
 
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://gofoods:0o1VNstPVvvJ6oBHE22IlmGRwrzKFieh@dpg-d8kencbbc2fs73cgg9k0-a/gofoods}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://dpg-d8kencbbc2fs73cgg9k0-a:5432/gofoods}
     username: ${SPRING_DATASOURCE_USERNAME:postgres}
     password: ${SPRING_DATASOURCE_PASSWORD:@Flowstate12}
     driver-class-name: org.postgresql.Driver
@@ -14,7 +14,6 @@ spring:
     properties:
       hibernate:
         format_sql: true
-        dialect: org.hibernate.dialect.PostgreSQLDialect
 
   output:
     ansi:
@@ -22,4 +21,3 @@ spring:
 
 server:
   port: ${PORT:8081}
-
