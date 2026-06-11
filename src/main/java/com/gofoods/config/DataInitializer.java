@@ -11,6 +11,7 @@ import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.PrecisionModel;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -25,8 +26,17 @@ public class DataInitializer {
     private final FoodItemRepository foodItemRepository;
     private final RecipeRepository recipeRepository;
 
+    @Async
     @EventListener(ApplicationReadyEvent.class)
     public void seedDatabaseOnStartup() {
+        try {
+            // Provide a safe execution back-off window for the remote database connection to stabilize
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            log.error("Data seeding sleep interrupted", e);
+            Thread.currentThread().interrupt();
+        }
+
         if (foodItemRepository.count() == 0 && recipeRepository.count() == 0) {
             log.info("Database is empty. Seeding initial data...");
 
