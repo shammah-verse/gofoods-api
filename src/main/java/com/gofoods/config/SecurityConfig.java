@@ -30,22 +30,23 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .csrf(AbstractHttpConfigurer::disable)
+                // 1. Force CORS handling to evaluate before evaluating any endpoint security paths
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+                .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        // 1. Always permit preflight OPTIONS requests globally
+                        // 2. Allow preflight OPTIONS handshakes natively
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
-                        // 2. Permit core public static files explicitly at the top
+                        // 3. Static asset matching logic bypass
                         .requestMatchers("/", "/index.html", "/manifest.json", "/favicon.ico", "/*.js", "/*.css", "/assets/**", "/static/**").permitAll()
 
-                        // 3. Permit Auth, WebSockets, and Error endpoints
+                        // 4. Public access logic pathways for authentication and communication protocols
                         .requestMatchers("/api/v1/auth/**", "/ws/**", "/error").permitAll()
 
-                        // 4. Secure the functional business API
+                        // 5. Explicitly shield your API endpoints requiring valid tokens
                         .requestMatchers("/api/v1/**").authenticated()
 
-                        // 5. Fallback catch-all for any unmapped public resources
+                        // 6. Global fallback permit
                         .anyRequest().permitAll()
                 )
                 .sessionManagement(session -> session
@@ -61,11 +62,11 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
-        // Explicitly tracking allowed development and production origins
+        // Allows standard localhost execution along with your production variants on Vercel
         configuration.setAllowedOriginPatterns(List.of(
                 "http://localhost:3000",
                 "https://gofoods-eight.vercel.app",
-                "https://*.vercel.app" // Allows all Vercel dynamic branch preview subdomains
+                "https://*.vercel.app" // Permits all Vercel dynamic branch subdomains smoothly
         ));
 
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
