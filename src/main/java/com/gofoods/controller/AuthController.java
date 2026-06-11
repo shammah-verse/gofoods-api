@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("https://gofoods-eight.vercel.app/login")
+@RequestMapping("/api/v1/auth") // <-- FIXED: Standardized API routing mapping prefix
 public class AuthController {
 
     private final AuthService authService;
